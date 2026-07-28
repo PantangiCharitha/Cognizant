@@ -1,13 +1,29 @@
-<div style="border:1px solid gray; padding:10px; margin:10px;">
+<div
+  appHighlight="yellow"
+  [class.card-enrolled]="course.enrolled"
+  [class.card-full]="course.credits > 4"
+  style="padding:15px;margin:10px;border:2px solid;">
 
   <h3>{{ course.name }}</h3>
 
-  <p><strong>Code:</strong> {{ course.code }}</p>
+  <p>Code: {{ course.code }}</p>
 
-  <p><strong>Credits:</strong> {{ course.credits }}</p>
+  <p>
+    Credits: {{ course.credits | creditLabel }}
+  </p>
 
-  <button (click)="enroll()">
-    Enroll
-  </button>
+  <p
+    [ngStyle]="{
+      color:
+        course.gradeStatus === 'passed'
+          ? 'green'
+          : course.gradeStatus === 'failed'
+            ? 'red'
+            : 'orange'
+    }">
+
+    Grade Status: {{ course.gradeStatus }}
+
+  </p>
 
 </div>
