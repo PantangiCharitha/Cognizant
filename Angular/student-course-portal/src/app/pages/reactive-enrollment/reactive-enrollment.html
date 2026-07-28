@@ -1,0 +1,120 @@
+<h2>Reactive Enrollment Form</h2>
+
+<form [formGroup]="enrollForm" (ngSubmit)="submit()">
+
+  <label>Name</label>
+  <br>
+
+  <input
+    type="text"
+    formControlName="studentName">
+
+  <div
+    *ngIf="enrollForm.get('studentName')?.invalid && enrollForm.get('studentName')?.touched"
+    style="color:red">
+
+    Name must be at least 3 characters.
+
+  </div>
+
+  <br>
+
+  <label>Email</label>
+  <br>
+
+  <input
+    type="email"
+    formControlName="studentEmail">
+
+  <div
+    *ngIf="enrollForm.get('studentEmail')?.hasError('emailTaken')"
+    style="color:red">
+
+    Email already exists.
+
+  </div>
+
+  <br>
+
+  <label>Course ID</label>
+  <br>
+
+  <input
+    type="text"
+    formControlName="courseId">
+
+  <div
+    *ngIf="enrollForm.get('courseId')?.hasError('noCourseCode')"
+    style="color:red">
+
+    Course code starting with XX is not allowed.
+
+  </div>
+
+  <br>
+
+  <label>Preferred Semester</label>
+  <br>
+
+  <select formControlName="preferredSemester">
+    <option value="">Select Semester</option>
+    <option value="Odd">Odd</option>
+    <option value="Even">Even</option>
+  </select>
+
+  <br><br>
+
+  <label>
+    <input
+      type="checkbox"
+      formControlName="agreeToTerms">
+    Agree to Terms
+  </label>
+
+  <br><br>
+
+  <div formArrayName="additionalCourses">
+
+    <h3>Additional Courses</h3>
+
+    <div *ngFor="let ctrl of additionalCourses.controls; let i = index">
+
+      <input
+        type="text"
+        [formControlName]="i">
+
+      <button
+        type="button"
+        (click)="removeCourse(i)">
+        Remove
+      </button>
+
+      <div
+        *ngIf="ctrl.invalid && ctrl.touched"
+        style="color:red">
+
+        Course is required.
+
+      </div>
+
+      <br><br>
+
+    </div>
+
+  </div>
+
+  <button
+    type="button"
+    (click)="addCourse()">
+    Add Course
+  </button>
+
+  <br><br>
+
+  <button
+    type="submit"
+    [disabled]="enrollForm.invalid">
+    Submit
+  </button>
+
+</form>
