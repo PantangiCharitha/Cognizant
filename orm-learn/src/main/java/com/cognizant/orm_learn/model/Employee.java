@@ -59,5 +59,19 @@ private List<Skill> skills;
     public void setCountry(Country country) {
         this.country = country;
     }
-    
+
+    public List<Skill> getSkills() {
+        return skills;
+    }
+
+    public void setSkills(List<Skill> skills) {
+        this.skills = skills;
+    }
+    public List<Skill> getSkills() {
+    return skills;
+}
+
+public void setSkills(List<Skill> skills) {
+    this.skills = skills;
+}
 }
