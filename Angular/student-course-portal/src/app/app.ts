@@ -3,16 +3,18 @@ import { Header } from './header/header';
 import { Home } from './home/home';
 import { CourseList } from './course-list/course-list';
 import { StudentProfile } from './student-profile/student-profile';
+import { EnrollmentForm } from './pages/enrollment-form/enrollment-form';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [
-    Header,
-    Home,
-    CourseList,
-    StudentProfile
-  ],
+  Header,
+  Home,
+  CourseList,
+  StudentProfile,
+  EnrollmentForm
+],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
