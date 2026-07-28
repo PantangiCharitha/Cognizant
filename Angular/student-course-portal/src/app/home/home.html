@@ -1,5 +1,24 @@
-<h2>Welcome to Student Course Portal</h2>
+<h1>{{ portalName }}</h1>
 
-<p>
-This portal helps students view courses and maintain their profile.
-</p>
+<p>Welcome to the Student Course Portal.</p>
+
+<hr>
+
+<input
+  type="text"
+  [(ngModel)]="searchTerm"
+  placeholder="Search Course"
+/>
+
+<p>Search: {{ searchTerm }}</p>
+
+<br>
+
+<button
+  [disabled]="!isPortalActive"
+  (click)="onEnrollClick()"
+>
+  Enroll Now
+</button>
+
+<p>{{ message }}</p>
