@@ -1,11 +1,14 @@
 <h2>Available Courses</h2>
 
-<app-course-card
-  *ngFor="let c of courses"
-  [course]="c"
-  (enrollRequested)="onEnroll($event)">
-</app-course-card>
+<div *ngIf="courses.length > 0; else noCourses">
 
-<p *ngIf="selectedCourseId">
-  Selected Course ID: {{ selectedCourseId }}
-</p>
+  <app-course-card
+    *ngFor="let c of courses; trackBy: trackByCourse"
+    [course]="c">
+  </app-course-card>
+
+</div>
+
+<ng-template #noCourses>
+  <p>No courses available.</p>
+</ng-template>
