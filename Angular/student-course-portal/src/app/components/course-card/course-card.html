@@ -8,9 +8,7 @@
 
   <p>Code: {{ course.code }}</p>
 
-  <p>
-    Credits: {{ course.credits | creditLabel }}
-  </p>
+  <p>Credits: {{ course.credits | creditLabel }}</p>
 
   <p
     [ngStyle]="{
@@ -25,5 +23,12 @@
     Grade Status: {{ course.gradeStatus }}
 
   </p>
+
+  <button
+    (click)="toggleEnrollment()">
+
+    {{ enrollmentService.isEnrolled(course.id) ? 'Unenroll' : 'Enroll' }}
+
+  </button>
 
 </div>

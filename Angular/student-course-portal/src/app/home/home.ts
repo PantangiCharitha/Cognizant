@@ -1,32 +1,33 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { CourseService } from '../services/course';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })
-export class Home implements OnInit, OnDestroy {
+export class Home {
 
-  portalName = 'Student Course Portal';
+  searchText='';
 
-  isPortalActive = true;
+  totalCourses=0;
 
-  message = '';
+  constructor(private courseService: CourseService){}
 
-  searchTerm = '';
+  ngOnInit(){
 
-  ngOnInit() {
-    console.log('HomeComponent Initialized');
+    this.totalCourses=this.courseService.getCourses().length;
+
   }
 
-  ngOnDestroy() {
-    console.log('HomeComponent Destroyed');
+  enroll(){
+
+    alert("Enrollment opened!");
+
   }
 
-  onEnrollClick() {
-    this.message = 'Enrollment opened!';
-  }
 }
